@@ -217,15 +217,31 @@ page('/faq/','Questions · Choga chair yoga','Answers to the questions everyone 
 # CONTACT
 page('/contact/','Contact · Choga','Write to VictoriAnn Mellah or book a free 15-minute chat about classes, Choga at Work or teacher training.',f'''
 <div class="pagehead"><div class="wrap"><h1>Let's say hello.</h1><p class="lead">Questions, ideas, or just curious about Choga? VictoriAnn writes back personally.</p></div></div>
-<section class="band"><div class="wrap"><h2>Get in touch</h2><div class="cards two">
-<div class="card"><h3>Email</h3><p><a href="mailto:{MAIL}">{MAIL}</a></p><p>For classes, Choga at Work, teacher training or retreats. If you're interested in a retreat, say where you'd travel from.</p></div>
+<section class="band" id="write"><div class="wrap"><div class="cards two">
+<div class="card"><h2>Write to VictoriAnn</h2>
+<p class="formerr" id="formerr" role="alert" hidden></p>
+<form class="contactform" action="/api/contact" method="post">
+<label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" maxlength="100" required>
+<label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="c-topic">What's it about?</label><select id="c-topic" name="topic">
+<option>Live classes</option><option>Private class</option><option>Choga at Work</option><option>Teacher training</option><option>Retreats</option><option>Something else</option></select>
+<label for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="6" maxlength="5000" required placeholder="No medical details needed. A short note like &quot;recovering from knee surgery&quot; is enough."></textarea>
+<div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to my details being used to answer me, as the <a href="/privacy/">privacy notice</a> explains.</span></label>
+<button class="btn primary" type="submit">Send message</button>
+</form>
+<p class="note">Prefer email? Write to <a href="mailto:{MAIL}">{MAIL}</a>.</p></div>
 <div class="card clay"><h3>Talk first</h3><p>Book a free 15-minute call to see if Choga is a good fit for you, your family, your care community or your team.</p><a class="btn primary" href="{CAL}">Book a free 15-minute chat</a></div>
 </div></div></section>
+<script>(function(){{var e=new URLSearchParams(location.search).get('error');if(!e)return;var m={{missing:'Please fill in your name, a valid email, your message, and tick the privacy box.',send:'Sorry, your message could not be sent just now. Please email {MAIL} instead.',form:'Sorry, something went wrong. Please try again.'}};var p=document.getElementById('formerr');p.textContent=m[e]||m.form;p.hidden=false;}})();</script>
 <section><div class="wrap"><h2>Find VictoriAnn online</h2><ul>
 <li><a href="{IT}">Insight Timer @VictoriAnn</a>: live classes and guided meditations</li>
 <li><a href="{YT}">YouTube @TheChogaChannel</a>: free classes</li>
 <li><a href="https://instagram.com/thechogachannel">Instagram @thechogachannel</a></li>
 <li><a href="/book/">The book</a> on Amazon</li></ul></div></section>''')
+
+page('/contact/thanks/','Message sent · Choga','Thank you for writing to VictoriAnn.',f'''
+<div class="pagehead"><div class="wrap narrow"><h1>Thank you. Your message is on its way.</h1><p class="lead">VictoriAnn usually writes back within two working days, from {MAIL}.</p><p><a class="btn primary" href="/">Back to the home page</a> <a class="btn" href="{YT}">Try a free class meanwhile</a></p></div></div>''')
 
 # LETTER
 page('/letter/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a week from VictoriAnn Mellah with a free chair yoga class and news about live classes.',f'''
@@ -246,7 +262,7 @@ page('/privacy/','Privacy notice · Choga','How Wholistic Journey collects and u
 <h2>What we collect and why</h2>
 <ul>
 <li><b>{LETTER} sign-up:</b> your email address, the page you signed up on, and the date and record of your consent. Used only to send you the newsletter and to keep proof that you said yes.</li>
-<li><b>Emails you send us:</b> your name, email address and what you write. Used to reply to you and, if you ask, to arrange classes, Choga at Work sessions or trainings.</li>
+<li><b>Messages you send us</b> (by email or the contact form): your name, email address, topic and what you write. Used to reply to you and, if you ask, to arrange classes, Choga at Work sessions or trainings.</li>
 <li><b>Bookings:</b> when you book a call through Calendly, Calendly collects the details on its form under its own privacy policy, and shares them with us so we can meet you.</li>
 <li><b>Site statistics:</b> we use Cloudflare Web Analytics, which counts visits without cookies and without identifying you.</li>
 </ul>
@@ -286,7 +302,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{text-decoration:none;font-wei
 .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700;color:var(--violet);margin:0 0 8px}
 .lead{font-size:21px;max-width:36em}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px;max-width:100%;box-sizing:border-box;text-align:center}
 .btn.primary{background:var(--clay);color:#fff}.btn.ghost{border:2px solid var(--green);color:var(--green)}.btn.light{background:var(--cream);color:var(--green)}
 .photo{border-radius:28px;overflow:hidden;background:var(--green);aspect-ratio:4/5}.hero .photo{box-shadow:0 0 0 4px var(--cream),0 0 0 8px var(--lavender)}.photo.tall{aspect-ratio:4/5}
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -309,12 +325,13 @@ blockquote{margin:0 0 8px;font-size:17px}figcaption{font-weight:700;font-size:15
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}.gallery img{aspect-ratio:1;object-fit:cover;border-radius:16px;width:100%}
 .faq details{background:var(--cream);border-radius:14px;padding:14px 18px;margin-bottom:12px}.faq summary{font-weight:700;cursor:pointer}
 .green{background:var(--green);color:var(--cream)}.green h2,.green h3{color:var(--cream)}.green a{color:var(--gold)}.green .btn.light{color:var(--green)}
-footer{padding:32px 0;font-size:15px}footer p a,.card>a,.cards a:not(.btn){display:inline-block;padding:10px 0}
+footer{padding:32px 0;font-size:15px}footer p a,.card>a:not(.btn),.cards a:not(.btn){display:inline-block;padding:10px 0}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:4px}.note{font-size:15px;opacity:.9}
 @font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-400-latin.woff2) format("woff2")}
 @font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}
 .narrow>*{max-width:740px}.prose h2{font-size:28px;margin-top:1.4em}
 .letter{background:var(--plum);color:var(--cream);border-top:6px solid var(--gold)}.letter h2{color:var(--cream)}.letter a:not(.btn){color:var(--lavender-tint)}.letter .btn.primary{background:var(--gold);color:var(--coffee)}.letter .signup input[type=email]{border-color:var(--lavender)}
+.contactform label{font-weight:700;display:block;margin:14px 0 6px}.contactform input:not([type=checkbox]),.contactform select,.contactform textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--green);border-radius:12px;font:inherit;background:#fff;box-sizing:border-box}.contactform .consent{font-weight:400;font-size:15px;display:flex;gap:10px;align-items:flex-start;margin:16px 0}.contactform button{border:0;cursor:pointer;font:inherit;font-weight:700}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.formerr{background:#FBE9E4;border-left:4px solid var(--clay);padding:10px 14px;border-radius:8px}
 .signup label{font-weight:700;display:block;margin-bottom:6px}.signup .row{display:flex;gap:10px;flex-wrap:wrap}
 .signup input[type=email]{flex:1 1 240px;min-height:48px;padding:10px 16px;border:2px solid var(--green);border-radius:999px;font:inherit;background:#fff}
 .signup button{border:0;cursor:pointer;font:inherit;font-weight:700}

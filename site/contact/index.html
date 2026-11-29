@@ -12,10 +12,23 @@
 <main id="main">
 
 <div class="pagehead"><div class="wrap"><h1>Let's say hello.</h1><p class="lead">Questions, ideas, or just curious about Choga? VictoriAnn writes back personally.</p></div></div>
-<section class="band"><div class="wrap"><h2>Get in touch</h2><div class="cards two">
-<div class="card"><h3>Email</h3><p><a href="mailto:hello@thechogachannel.com">hello@thechogachannel.com</a></p><p>For classes, Choga at Work, teacher training or retreats. If you're interested in a retreat, say where you'd travel from.</p></div>
+<section class="band" id="write"><div class="wrap"><div class="cards two">
+<div class="card"><h2>Write to VictoriAnn</h2>
+<p class="formerr" id="formerr" role="alert" hidden></p>
+<form class="contactform" action="/api/contact" method="post">
+<label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" maxlength="100" required>
+<label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+<label for="c-topic">What's it about?</label><select id="c-topic" name="topic">
+<option>Live classes</option><option>Private class</option><option>Choga at Work</option><option>Teacher training</option><option>Retreats</option><option>Something else</option></select>
+<label for="c-msg">Your message</label><textarea id="c-msg" name="message" rows="6" maxlength="5000" required placeholder="No medical details needed. A short note like &quot;recovering from knee surgery&quot; is enough."></textarea>
+<div class="hp" aria-hidden="true"><label for="c-web">Leave this empty</label><input id="c-web" name="website" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to my details being used to answer me, as the <a href="/privacy/">privacy notice</a> explains.</span></label>
+<button class="btn primary" type="submit">Send message</button>
+</form>
+<p class="note">Prefer email? Write to <a href="mailto:hello@thechogachannel.com">hello@thechogachannel.com</a>.</p></div>
 <div class="card clay"><h3>Talk first</h3><p>Book a free 15-minute call to see if Choga is a good fit for you, your family, your care community or your team.</p><a class="btn primary" href="https://calendly.com/hi-wholisticjourney">Book a free 15-minute chat</a></div>
 </div></div></section>
+<script>(function(){var e=new URLSearchParams(location.search).get('error');if(!e)return;var m={missing:'Please fill in your name, a valid email, your message, and tick the privacy box.',send:'Sorry, your message could not be sent just now. Please email hello@thechogachannel.com instead.',form:'Sorry, something went wrong. Please try again.'};var p=document.getElementById('formerr');p.textContent=m[e]||m.form;p.hidden=false;})();</script>
 <section><div class="wrap"><h2>Find VictoriAnn online</h2><ul>
 <li><a href="https://insighttimer.com/VictoriAnn">Insight Timer @VictoriAnn</a>: live classes and guided meditations</li>
 <li><a href="https://youtube.com/@TheChogaChannel">YouTube @TheChogaChannel</a>: free classes</li>
