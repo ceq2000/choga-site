@@ -63,4 +63,4 @@ Every push to `main` deploys, and every pull request gets a preview URL.
 - **Spanish pages,** after a fluent reviewer has checked them.
 
 ---
-Content and photos © Wholistic Journey / VictoriAnn Mellah. Code: see LICENSE (to be chosen).
+Code: MIT (see [LICENSE](LICENSE)). Content, photos and the Choga brand: © Wholistic Journey / VictoriAnn Mellah, all rights reserved.
