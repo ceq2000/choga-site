@@ -41,4 +41,12 @@ blockquote{margin:0 0 8px;font-size:17px}figcaption{font-weight:700;font-size:15
 .green{background:var(--green);color:var(--cream)}.green h2,.green h3{color:var(--cream)}.green a{color:var(--gold)}.green .btn.light{color:var(--green)}
 footer{padding:32px 0;font-size:15px}footer p a,.card>a,.cards a:not(.btn){display:inline-block;padding:10px 0}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:4px}.note{font-size:15px;opacity:.9}
-@media(max-width:780px){.hero .wrap,.split,.cards,.cards.two,.quotes{grid-template-columns:1fr}.who{columns:1}.gallery{grid-template-columns:1fr 1fr}.photo{aspect-ratio:4/3}}
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-400-latin.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}
+.narrow>*{max-width:740px}.prose h2{font-size:28px;margin-top:1.4em}
+.letter{background:var(--cream);border-top:6px solid var(--gold)}
+.signup label{font-weight:700;display:block;margin-bottom:6px}.signup .row{display:flex;gap:10px;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 240px;min-height:48px;padding:10px 16px;border:2px solid var(--green);border-radius:999px;font:inherit;background:#fff}
+.signup button{border:0;cursor:pointer;font:inherit;font-weight:700}
+.signup .consent{font-weight:400;font-size:15px;display:flex;gap:10px;align-items:flex-start;margin-top:14px}.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+@media(max-width:780px){.hero .photo{order:-1;aspect-ratio:16/10}.hero .photo img{object-position:60% 15%}.hero{padding-top:20px}.hero .wrap,.split,.cards,.cards.two,.quotes{grid-template-columns:1fr}.who{columns:1}.gallery{grid-template-columns:1fr 1fr}.photo{aspect-ratio:4/3}}
