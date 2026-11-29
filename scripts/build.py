@@ -22,12 +22,12 @@ def page(path,title,desc,body):
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://thechogachannel.com{path}"><meta property="og:image" content="https://thechogachannel.com/images/class-arms-raised.jpg">
 <link rel="canonical" href="https://thechogachannel.com{path}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/choga-namastay-badge.png">
 <link rel="preload" href="/fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">{ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="/">{MARK}choga</a><nav>{nav}</nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><img src="/images/choga-namastay-badge.png" width="72" height="72" alt="Choga chair yoga, NamaStay Seated with VictoriAnn: home"></a><nav>{nav}</nav></div></header>
 <main id="main">
 {body}
 </main>
@@ -277,9 +277,9 @@ h1{font-size:clamp(36px,5.5vw,58px);color:var(--green)}h2{font-size:clamp(28px,3
 a{color:var(--green)}img{max-width:100%;display:block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding:16px 0;border-bottom:1px solid #eadfcf;background:var(--cream)}
+header{padding:10px 0;border-bottom:1px solid #eadfcf;background:var(--cream)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:"DM Serif Display",Georgia,serif;font-size:30px}
+.logo img{width:72px;height:72px;display:block}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:"DM Serif Display",Georgia,serif;font-size:30px}
 nav{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{text-decoration:none;font-weight:700;font-size:16px}nav a[aria-current]{border-bottom:3px solid var(--gold)}
 .hero{padding:44px 0 56px}.hero .wrap,.split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
 .pagehead{padding:44px 0 36px}
