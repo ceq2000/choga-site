@@ -1,0 +1,75 @@
+<html><head><meta charset="utf-8"><title>Choga Website Review</title></head><body>
+<p><b>Web design and build review · thechogachannel.com · 29 Nov 2026 · Draft for CEQ</b></p>
+<h1>Choga website: expert review, fixes and recommendations</h1>
+<p><b>Bottom line:</b> the new 7-page site is clean, fast and on-brand. We fixed 6 issues today. The biggest gap left is that there is no way to join an email list yet, so visitors who are not ready to book leave with nothing. Everything below is free.</p>
+
+<h2>1. What the review checked</h2>
+<p>Four lenses, as a senior web designer, front-end builder, SEO specialist and conversion (CRO) specialist would: design and brand fit; accessibility (WCAG 2.2 AA basics); on-page SEO; conversion path. Tested in a real browser at desktop and phone widths.</p>
+
+<h2>2. Fixed today (in the new site zip)</h2>
+<table border="1" cellpadding="5">
+<tr><th>Issue</th><th>Fix</th></tr>
+<tr><td>Photos were about 4x larger than shown (slow on phones)</td><td>Resized to 1000px max and compressed; total site now about 1.2 MB</td></tr>
+<tr><td>Footer and card links too small to tap</td><td>Bigger tap areas (WCAG target size)</td></tr>
+<tr><td>Keyboard users couldn't see where they were</td><td>Clear focus outline on every link and button</td></tr>
+<tr><td>Headings skipped levels on Choga at Work and Contact</td><td>Heading order fixed (helps screen readers and Google)</td></tr>
+<tr><td>No canonical URL or Twitter/X card</td><td>Added to every page, plus structured data for VictoriAnn and the book</td></tr>
+<tr><td>Home page asked strangers to book a paid class first</td><td>Main button is now "Try a free class" (YouTube), with "Join a live class" second</td></tr>
+</table>
+<p>Already good: one H1 per page, alt text on all photos, brand colours pass contrast, no horizontal scroll on phones, sitemap, robots.txt, 404 page, short links (/book-amazon, /youtube, /instagram, /insight-timer).</p>
+
+<h2>3. Recommended next changes (priority order)</h2>
+<ol>
+<li><b>Add a free email sign-up (Kit free plan).</b> "Get a free 10-minute Choga class + The Choga Letter." Kit form embed on home, book and footer. Needs a consent checkbox and a link to a privacy notice (Ley 1581). <i>Needs: CEQ creates the free Kit account; compliance reviews the wording.</i></li>
+<li><b>Add a short privacy notice page.</b> Required once we collect emails. We draft; compliance reviews.</li>
+<li><b>Cloudflare Web Analytics</b> (free, no cookies, no banner needed). One click in Cloudflare Pages.</li>
+<li><b>Google Search Console and Bing Webmaster Tools.</b> Verify the domain through Cloudflare DNS and submit the sitemap.</li>
+<li><b>Google Business Profile for Envigado classes.</b> Free local listing; helps expats in Medellín/Envigado find live classes.</li>
+<li><b>One real photo of the chair + VictoriAnn above the fold on phones,</b> and later a short 30-second welcome video on the home page.</li>
+<li><b>Later:</b> self-host the fonts (faster, more private), add a mobile menu button if the nav grows past 6 items, and add the Spanish pages back once a fluent reviewer checks them.</li>
+</ol>
+
+<h2>4. New role skills worth adding</h2>
+<ul>
+<li><b>victoria-edutainment-web-designer</b>: owns page layout, UX, accessibility, conversion and on-page SEO; runs this review monthly. Uses the existing design accessibility-review and marketing seo-audit skills.</li>
+<li><b>victoria-edutainment-web-developer-automation</b>: owns the GitHub repo, Cloudflare Pages deploys, the build script, and the n8n workflows below. Never publishes without a person's yes.</li>
+</ul>
+<p>The compliance officer upgrade (offered earlier) would review every new page before it goes live.</p>
+
+<h2>5. GitHub plan (and portfolio)</h2>
+<ol>
+<li>CEQ creates a public repo, for example <b>choga-site</b> (this session can't create repos).</li>
+<li>We push the site source, the build script, and a README written as a case study.</li>
+<li>Connect Cloudflare Pages to the repo so every approved change deploys by itself (free). Pull requests give a preview link to check before it goes live.</li>
+<li>Keep the old wholisticjourney-site repo private; archive it after the redirect.</li>
+<li>Before the repo is public, get VictoriAnn's written OK to show her photos and the testimonials. No emails, phone numbers or keys in the repo.</li>
+</ol>
+
+<h2>6. n8n workflows to build (drafts only, a person approves everything)</h2>
+<table border="1" cellpadding="5">
+<tr><th>Workflow</th><th>What it does</th><th>Needs</th></tr>
+<tr><td>Consent-logged sign-up</td><td>Logs consent time and source for every new subscriber, then adds them to Kit</td><td>Kit API key</td></tr>
+<tr><td>New video announcer</td><td>When a YouTube video goes up, drafts an email, Instagram caption and WhatsApp post, runs a health-claim check, and sends the drafts to Slack or email for approval</td><td>YouTube RSS (free), AI key, Slack or Gmail</td></tr>
+<tr><td>Weekly scoreboard</td><td>Every Monday writes subscribers, views and sign-ups to a Google Sheet and emails a summary (our weekly engaged audience number)</td><td>Google Sheets, YouTube, Kit</td></tr>
+<tr><td>Monthly site sweep</td><td>Checks every page for broken links and banned health words, and reports</td><td>Nothing extra</td></tr>
+<tr><td>Uptime check</td><td>Pings the site hourly and alerts if it's down</td><td>Nothing extra</td></tr>
+<tr><td>Portfolio export</td><td>Saves each workflow's JSON to the GitHub repo</td><td>GitHub token</td></tr>
+</table>
+<p>We won't scrape Amazon (against its rules). CEQ adds the credentials in n8n; we never handle them.</p>
+
+<h2>7. Portfolio case study outline</h2>
+<ul>
+<li><b>Challenge:</b> scattered brand (Wholistic Journey, Namastay Seated, Yoga Mobile Studio), no email list, zero budget.</li>
+<li><b>Role:</b> CEQ as product lead directing a 16-role AI agent team, with human approval on every publish and health claim.</li>
+<li><b>Approach:</b> brand audit → Choga master brand → style guide → static site on Cloudflare → n8n automations.</li>
+<li><b>Deliverables:</b> brand guide, channel style guide, 7-page site, workflows.</li>
+<li><b>Results:</b> before/after screenshots, PageSpeed scores, sign-ups and weekly engaged audience after 90 days.</li>
+</ul>
+
+<h2>8. Decisions for CEQ</h2>
+<ol>
+<li>Create the public GitHub repo (name of your choice) and tell us.</li>
+<li>Yes or no to the Kit sign-up + privacy notice.</li>
+<li>Which n8n workflow to build first (we suggest the new video announcer).</li>
+</ol>
+</body></html>
