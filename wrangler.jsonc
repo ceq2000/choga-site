@@ -1,13 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "choga-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-27",
   "observability": { "enabled": true },
   "assets": {
     "directory": "site",
+    "binding": "ASSETS",
+    // the Worker only runs for the contact form; every page is served straight from site/
+    "run_worker_first": ["/api/*"],
     // serve site/404.html for unknown paths (with a real 404 status)
     "not_found_handling": "404-page",
     // /about and /about/ both work, canonical form is /about/
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Contact form mail goes only to this address. It must be a VERIFIED destination
+  // in Cloudflare Email Routing for thechogachannel.com (the public contact inbox).
+  "vars": { "CONTACT_TO": "hi.wholisticjourney@gmail.com" },
+  "send_email": [
+    { "name": "CONTACT", "destination_address": "hi.wholisticjourney@gmail.com" }
+  ]
 }
