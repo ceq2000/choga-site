@@ -15,7 +15,9 @@ Source for **[thechogachannel.com](https://thechogachannel.com)**, the home of C
 2. A channel style guide covering YouTube, Instagram, Facebook, Insight Timer, WhatsApp and email.
 3. A 7-page static site built with a small Python generator, with no framework and no paid tools.
 4. An expert review covering design, accessibility (WCAG 2.2 AA basics), on-page SEO and conversion. Fixes are in this repo; see [docs/web-review.html](docs/web-review.html).
-5. Next: n8n automations that only ever produce drafts for a person to approve (see the roadmap below).
+5. n8n automations that only ever produce drafts for a person to approve: see [n8n/README.md](n8n/README.md).
+
+Full write-up with before/after screenshots: **[docs/case-study.md](docs/case-study.md)**.
 
 **Constraints we designed for.**
 - Zero cost: Cloudflare Pages, Google Fonts, free tiers only.
@@ -47,14 +49,9 @@ Hosted on **Cloudflare Workers (static assets)**, connected to this repo. `wrang
 
 ## Roadmap
 
-- **Email sign-up.** A Kit free-plan form with consent, plus a privacy notice page.
+- **Email sign-up.** Built (with consent checkbox and privacy notice); switches to the Kit form once `KIT_FORM_ID` is set.
 - **Analytics and search.** Cloudflare Web Analytics (cookieless), Search Console and Bing Webmaster Tools.
-- **n8n workflows.** All are drafts only:
-  - consent-logged sign-up;
-  - new-video announcer with a health-claim check;
-  - weekly scoreboard;
-  - monthly link and claims sweep;
-  - uptime check.
+- **n8n workflows.** Built and inactive until credentials are added (see [n8n/README.md](n8n/README.md)).
 - **Spanish pages,** after a fluent reviewer has checked them.
 
 ---
