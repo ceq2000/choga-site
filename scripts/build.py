@@ -22,7 +22,7 @@ def page(path,title,desc,body):
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://thechogachannel.com{path}"><meta property="og:image" content="https://thechogachannel.com/images/class-arms-raised.jpg">
 <link rel="canonical" href="https://thechogachannel.com{path}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/choga-namastay-badge.png">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/choga-logo-180.png">
 <link rel="preload" href="/fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">{ld}</head>
 <body>
