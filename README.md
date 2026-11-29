@@ -43,12 +43,7 @@ docs/            review and case-study material
 python3 scripts/build.py        # rewrites the pages in site/
 ```
 
-**Cloudflare Pages settings:**
-- Framework preset: none.
-- Build command: leave it empty.
-- Output directory: `site`.
-
-Every push to `main` deploys, and every pull request gets a preview URL.
+Hosted on **Cloudflare Workers (static assets)**, connected to this repo. `wrangler.jsonc` sets the asset folder (`site/`), the 404 page and trailing-slash handling. Cloudflare's build runs `npx wrangler deploy` on every push to `main`; other branches get preview URLs.
 
 ## Roadmap
 

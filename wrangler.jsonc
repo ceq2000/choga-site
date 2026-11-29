@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "choga-site",
+  "compatibility_date": "2026-11-27",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "site",
+    // serve site/404.html for unknown paths (with a real 404 status)
+    "not_found_handling": "404-page",
+    // /about and /about/ both work, canonical form is /about/
+    "html_handling": "auto-trailing-slash"
+  }
+}
