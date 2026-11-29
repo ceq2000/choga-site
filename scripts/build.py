@@ -6,7 +6,7 @@ YT='https://youtube.com/@TheChogaChannel'; IT='https://insighttimer.com/VictoriA
 MAIL='hello@thechogachannel.com'
 # Kit (free plan) form id, from the form's embed code: https://app.kit.com/forms/<ID>/subscriptions
 # Leave empty until the Kit account and form exist; the sign-up then falls back to an email link.
-KIT_FORM_ID=os.environ.get('KIT_FORM_ID','')
+KIT_FORM_ID=os.environ.get('KIT_FORM_ID','10261085')  # Kit form "The Choga Letter – website" (double opt-in on)
 LETTER='The Choga Letter'
 MARK='<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2F5D50"/><path d="M20 18v28M20 34h22v12M42 34V30" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="20" r="5" fill="#E8A93B"/><circle cx="35" cy="22" r="4" fill="#B5573B"/></svg>'
 def img(name,alt,cls='',eager=False):
@@ -54,10 +54,10 @@ def signup(src):
     if KIT_FORM_ID:
         form=f'''<form class="signup" action="https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions" method="post">
 <label for="em-{src}">Email address</label>
-<div class="row"><input id="em-{src}" type="email" name="email_address" autocomplete="email" required placeholder="you@example.com">
-<button class="btn primary" type="submit">Sign up</button></div>
+<div class="row"><input id="em-{src}" type="email" name="email_address" autocomplete="email" required placeholder="you@example.com"></div>
 <input type="hidden" name="fields[source]" value="{src}">
 <label class="consent"><input type="checkbox" name="fields[consent]" value="yes" required><span>{consent} <a href="/privacy/">Privacy notice</a>.</span></label>
+<button class="btn primary" type="submit">Sign up</button>
 </form>'''
     else:
         form=f'''<p><a class="btn primary" href="mailto:{MAIL}?subject=Sign%20me%20up%20for%20{LETTER.replace(' ','%20')}&body=Please%20add%20me%20to%20{LETTER.replace(' ','%20')}.%20I%20agree%20to%20my%20email%20being%20used%20as%20the%20privacy%20notice%20explains%20(thechogachannel.com/privacy/).">Sign up by email</a></p>
@@ -252,6 +252,12 @@ page('/letter/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a w
 <li>Free classes first. Paid classes, the book and trainings are mentioned, never pushed.</li>
 <li>Every email has a one-click unsubscribe link.</li>
 <li>We don't sell or share your email address.</li></ul></div></section>''')
+
+page('/letter/thanks/',f'Check your email · {LETTER}',f'One more step to join {LETTER}.',f'''
+<div class="pagehead"><div class="wrap narrow"><p class="eyebrow">One more step</p><h1>Check your email to confirm.</h1><p class="lead">We've just sent you a short email. Tap the button inside to confirm, and {LETTER} will start arriving. If it isn't there in a few minutes, look in your spam or "Promotions" folder.</p><p><a class="btn primary" href="{YT}">Try a free class meanwhile</a> <a class="btn" href="/">Back to the home page</a></p></div></div>''')
+
+page('/letter/welcome/',f'Welcome to {LETTER}',f'You are subscribed to {LETTER}.',f'''
+<div class="pagehead"><div class="wrap narrow"><p class="eyebrow">You're in</p><h1>Welcome to {LETTER}.</h1><p class="lead">Thank you for confirming. Your first letter from VictoriAnn arrives with the next weekly send. Until then, take a seat and try a free class.</p><p><a class="btn primary" href="{YT}">Watch a free class</a> <a class="btn" href="/classes/">See live classes</a></p></div></div>''')
 
 # PRIVACY (Ley 1581 de 2012 / Decreto 1377 de 2013). Placeholders in [brackets] are filled by the owner before launch.
 page('/privacy/','Privacy notice · Choga','How Wholistic Journey collects and uses personal data on thechogachannel.com, and how to exercise your rights under Colombian law (Ley 1581 de 2012).',f'''

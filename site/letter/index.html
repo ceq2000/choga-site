@@ -15,8 +15,13 @@
 <section class="letter" id="letter"><div class="wrap narrow">
 <h2>Get The Choga Letter</h2>
 <p>One short email a week from VictoriAnn: a new free chair yoga class, a breathing break for your day, and news about live classes. Free, and easy to leave.</p>
-<p><a class="btn primary" href="mailto:hello@thechogachannel.com?subject=Sign%20me%20up%20for%20The%20Choga%20Letter&body=Please%20add%20me%20to%20The%20Choga%20Letter.%20I%20agree%20to%20my%20email%20being%20used%20as%20the%20privacy%20notice%20explains%20(thechogachannel.com/privacy/).">Sign up by email</a></p>
-<p class="note">Sending this email is how you say yes. You can unsubscribe any time. <a href="/privacy/">Privacy notice</a>.</p></div></section>
+<form class="signup" action="https://app.kit.com/forms/10261085/subscriptions" method="post">
+<label for="em-letter">Email address</label>
+<div class="row"><input id="em-letter" type="email" name="email_address" autocomplete="email" required placeholder="you@example.com"></div>
+<input type="hidden" name="fields[source]" value="letter">
+<label class="consent"><input type="checkbox" name="fields[consent]" value="yes" required><span>I agree to receive The Choga Letter by email from Wholistic Journey (VictoriAnn Mellah) and to my email address being used as the privacy notice explains. I can unsubscribe at any time. <a href="/privacy/">Privacy notice</a>.</span></label>
+<button class="btn primary" type="submit">Sign up</button>
+</form></div></section>
 <section class="band"><div class="wrap narrow"><h2>What you can expect</h2><ul>
 <li>About one email a week. Never more than two.</li>
 <li>Free classes first. Paid classes, the book and trainings are mentioned, never pushed.</li>
