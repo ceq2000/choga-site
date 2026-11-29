@@ -264,7 +264,7 @@ page('/privacy/','Privacy notice · Choga','How Wholistic Journey collects and u
 <div class="pagehead"><div class="wrap narrow"><h1>Privacy notice</h1><p class="lead">The short version: we only collect what you send us, we use it to send you what you asked for, and you can ask us to stop or delete it at any time.</p><p class="note">Last updated: 29 November 2026</p></div></div>
 <section class="band"><div class="wrap narrow prose">
 <h2>Who is responsible for your data</h2>
-<p>VictoriAnn Mellah, trading as Wholistic Journey (identification: [cédula de extranjería or NIT]), Envigado, Antioquia, Colombia. Email: <a href="mailto:{MAIL}">{MAIL}</a>. This notice follows Colombian data protection law (Ley 1581 de 2012 and Decreto 1377 de 2013, now part of Decreto 1074 de 2015).</p>
+<p>VictoriAnn Mellah, trading as Wholistic Journey (cédula de extranjería 7601847), Envigado, Antioquia, Colombia. Email: <a href="mailto:{MAIL}">{MAIL}</a>. This notice follows Colombian data protection law (Ley 1581 de 2012 and Decreto 1377 de 2013, now part of Decreto 1074 de 2015).</p>
 <h2>What we collect and why</h2>
 <ul>
 <li><b>{LETTER} sign-up:</b> your email address, the page you signed up on, and the date and record of your consent. Used only to send you the newsletter and to keep proof that you said yes.</li>
