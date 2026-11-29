@@ -4,9 +4,14 @@ OUT=_os.environ.get('OUT', _os.path.join(_os.path.dirname(_os.path.abspath(__fil
 OLD='https://www.wholisticjourney.co/images/'
 YT='https://youtube.com/@TheChogaChannel'; IT='https://insighttimer.com/VictoriAnn'; CAL='https://calendly.com/hi-wholisticjourney'
 MAIL='hello@thechogachannel.com'
+# Kit (free plan) form id, from the form's embed code: https://app.kit.com/forms/<ID>/subscriptions
+# Leave empty until the Kit account and form exist; the sign-up then falls back to an email link.
+KIT_FORM_ID=os.environ.get('KIT_FORM_ID','')
+LETTER='The Choga Letter'
 MARK='<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2F5D50"/><path d="M20 18v28M20 34h22v12M42 34V30" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="20" r="5" fill="#E8A93B"/><circle cx="35" cy="22" r="4" fill="#B5573B"/></svg>'
-def img(name,alt,cls=''):
-    return f'<img class="{cls}" src="/images/{name}" alt="{alt}" loading="lazy" data-old="{OLD}{name}">'
+def img(name,alt,cls='',eager=False):
+    load='fetchpriority="high"' if eager else 'loading="lazy"'
+    return f'<img class="{cls}" src="/images/{name}" alt="{alt}" {load} data-old="{OLD}{name}">'
 LD={'/':'''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"VictoriAnn Mellah","jobTitle":"Yoga teacher and creator of Choga","url":"https://thechogachannel.com/","address":{"@type":"PostalAddress","addressLocality":"Envigado","addressRegion":"Antioquia","addressCountry":"CO"},"sameAs":["https://youtube.com/@TheChogaChannel","https://instagram.com/thechogachannel","https://insighttimer.com/VictoriAnn","https://www.facebook.com/WholisticJourney.co/"]}</script>''','/book/':'''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Choga: Rehabilitation Chair Yoga for Recovery from Surgery, Illness, and Life's Hardest Seasons","author":{"@type":"Person","name":"VictoriAnn Mellah"},"bookFormat":["https://schema.org/EBook","https://schema.org/Paperback"],"url":"https://thechogachannel.com/book/","sameAs":"https://www.amazon.com/dp/B0HLC9CJMN"}</script>'''}
 NAV=[('/classes/','Classes'),('/book/','The book'),('/work/','Choga at Work'),('/about/','About'),('/faq/','FAQ'),('/contact/','Contact')]
 def page(path,title,desc,body):
@@ -17,19 +22,19 @@ def page(path,title,desc,body):
 <title>{title}</title><meta name="description" content="{desc}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="https://thechogachannel.com{path}"><meta property="og:image" content="https://thechogachannel.com/images/class-arms-raised.jpg">
 <link rel="canonical" href="https://thechogachannel.com{path}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/images/choga-logo-180.png">
+<link rel="preload" href="/fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">{ld}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a class="logo" href="/">{MARK}choga</a><nav>{nav}</nav></div></header>
+<header><div class="wrap"><a class="logo" href="/"><img src="/images/choga-namastay-badge.png" width="72" height="72" alt="Choga chair yoga, NamaStay Seated with VictoriAnn: home"></a><nav>{nav}</nav></div></header>
 <main id="main">
 {body}
 </main>
 <footer><div class="wrap">
 <p><a href="{YT}">YouTube</a> · <a href="https://instagram.com/thechogachannel">Instagram</a> · <a href="https://www.facebook.com/WholisticJourney.co/">Facebook</a> · <a href="{IT}">Insight Timer</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
 <p class="note">Choga is a gentle movement practice that complements medical care; it does not replace it. Check with your doctor or physical therapist before starting, especially after surgery or injury, move within your own range, and stop if anything hurts.</p>
+<p><a href="/letter/">Get {LETTER}</a> · <a href="/privacy/">Privacy</a></p>
 <p class="note">© 2026 Wholistic Journey · Envigado, Antioquia, Colombia · Classes are taught in English.</p>
 </div></footer>
 <script>document.querySelectorAll('img[data-old]').forEach(function(i){{i.addEventListener('error',function(){{if(i.dataset.old&&i.src!==i.dataset.old){{i.src=i.dataset.old;i.dataset.old='';}}}});}});</script>
@@ -43,6 +48,25 @@ T=[("Victoria is not only an instructor she is a people person who is loving and
 ("Victoria is a very competent and compassionate teacher. Perfect for beginners to experts. I absolutely love her!","Amanda K."),
 ("Victoria comes to our Community twice a month and our residents thoroughly enjoy their Yoga class. The room is always jammed pack and they are eager to get started. Highly recommend Victoria for all ages as I sat in her class as well and would love to go to her classes outside of work.","Lisa, Community Program Director"),
 ("I never practiced Yoga but decided to give it a try at the beach on Saturday mornings. Victoria makes it fun, lighthearted and challenging. I recommend her classes to anyone wanting to try it out!!","Ellie M.")]
+def signup(src):
+    consent=(f'I agree to receive {LETTER} by email from Wholistic Journey (VictoriAnn Mellah) and to my email address being used as the '
+             'privacy notice explains. I can unsubscribe at any time.')
+    if KIT_FORM_ID:
+        form=f'''<form class="signup" action="https://app.kit.com/forms/{KIT_FORM_ID}/subscriptions" method="post">
+<label for="em-{src}">Email address</label>
+<div class="row"><input id="em-{src}" type="email" name="email_address" autocomplete="email" required placeholder="you@example.com">
+<button class="btn primary" type="submit">Sign up</button></div>
+<input type="hidden" name="fields[source]" value="{src}">
+<label class="consent"><input type="checkbox" name="fields[consent]" value="yes" required><span>{consent} <a href="/privacy/">Privacy notice</a>.</span></label>
+</form>'''
+    else:
+        form=f'''<p><a class="btn primary" href="mailto:{MAIL}?subject=Sign%20me%20up%20for%20{LETTER.replace(' ','%20')}&body=Please%20add%20me%20to%20{LETTER.replace(' ','%20')}.%20I%20agree%20to%20my%20email%20being%20used%20as%20the%20privacy%20notice%20explains%20(thechogachannel.com/privacy/).">Sign up by email</a></p>
+<p class="note">Sending this email is how you say yes. You can unsubscribe any time. <a href="/privacy/">Privacy notice</a>.</p>'''
+    return f'''<section class="letter" id="letter"><div class="wrap narrow">
+<h2>Get {LETTER}</h2>
+<p>One short email a week from VictoriAnn: a new free chair yoga class, a breathing break for your day, and news about live classes. Free, and easy to leave.</p>
+{form}</div></section>'''
+
 def quotes(n):
     return '<div class="quotes">'+''.join(f'<figure><blockquote>“{q}”</blockquote><figcaption>{a}</figcaption></figure>' for q,a in T[:n])+'</div>'
 STEPS='''<ol class="steps">
@@ -59,13 +83,13 @@ page('/','Choga · Chair yoga with VictoriAnn','Choga is chair yoga for real bod
 <h1>Come as you are. Bring a chair.</h1>
 <p class="lead">Choga is chair yoga for real bodies on real chairs: seated movement, mindful breathing and a restful meditation, taught by VictoriAnn Mellah. No mat. No flexibility required.</p>
 {CTA_FREE}</div>
-<div class="photo">{img('victoriann-guiding.jpg','VictoriAnn Mellah guiding a seated class with both arms stretched overhead')}</div>
+<div class="photo">{img('victoriann-guiding.jpg','VictoriAnn Mellah guiding a seated class with both arms stretched overhead',eager=True)}</div>
 </div></div>
 <div class="strip"><div class="wrap"><span>16 years teaching</span><span>Author of <i>Choga: Rehabilitation Chair Yoga</i></span><span>Voted #1 for Yoga by readers of <i>Fairfield Living</i>, Fairfield County, CT (2019)</span><span>Teaching from Envigado, Colombia</span></div></div>
 <section class="band"><div class="wrap">
 <h2>Three ways to practice</h2>
 <div class="cards">
-<div class="card"><h3>Namastay Seated</h3><p>Free everyday chair yoga and breathing on The Choga Channel, for any age, any desk, any day.</p><a href="{YT}">Watch on YouTube →</a></div>
+<div class="card lavender"><h3>Namastay Seated</h3><p>Free everyday chair yoga and breathing on The Choga Channel, for any age, any desk, any day.</p><a href="{YT}">Watch on YouTube →</a></div>
 <div class="card clay"><h3>Live with VictoriAnn</h3><p>Live online Choga classes on Insight Timer, plus private and group classes. USD 25 or COP 80,000 a class.</p><a href="/classes/">See classes →</a></div>
 <div class="card orchid"><h3>The book</h3><p><i>Choga: Rehabilitation Chair Yoga</i> puts a full seated practice beside your favourite chair, in as little as five minutes.</p><a href="/book/">About the book →</a></div>
 </div></div></section>
@@ -75,6 +99,7 @@ page('/','Choga · Chair yoga with VictoriAnn','Choga is chair yoga for real bod
 </div></section>
 <section class="band"><div class="wrap"><h2>Who it's for</h2>{WHO}</div></section>
 <section><div class="wrap"><h2>What students say</h2>{quotes(4)}</div></section>
+{signup('home')}
 <section class="green"><div class="wrap split">
 <div><h2>Choga at Work</h2><p>Desk yoga and breath breaks that fit between meetings, and VictoriAnn live on stage at your conference or offsite.</p><a class="btn light" href="/work/">For teams and events</a></div>
 <div><h2>Teach Choga</h2><p>Choga Teacher Training is coming: Level 1 Choga Loving Helper and Level 2 Certified Choga Teacher.</p><a class="btn light" href="mailto:{MAIL}?subject=Teacher%20Training">Hear about it first</a></div>
@@ -130,7 +155,8 @@ page('/book/','Choga: the book · Rehabilitation Chair Yoga','Choga: Rehabilitat
 <blockquote class="pull">"Healing isn't a straight line, and showing up 'imperfectly' still counts as showing up."<br><span>VictoriAnn Mellah, <i>Choga</i></span></blockquote>
 <div class="btns"><a class="btn primary" href="/book-amazon">Buy on Amazon</a><a class="btn ghost" href="/classes/">Practice live with VictoriAnn</a></div>
 <div class="care"><b>A note on your care</b> (from the book): This book offers gentle movement and general information. It is not medical advice and does not replace your doctor, surgeon, or physical therapist. Check with your healthcare provider before you begin, go at your own pace, and stop and get medical help if you have pain, dizziness, or trouble breathing.</div>
-</div></section>''')
+</div></section>
+{signup('book')}''')
 
 # WORK
 page('/work/','Choga at Work · Desk yoga and breath breaks','Choga at Work: desk yoga and breath breaks for teams, workshops, and VictoriAnn Mellah live at your conference or offsite.',f'''
@@ -201,33 +227,74 @@ page('/contact/','Contact · Choga','Write to VictoriAnn Mellah or book a free 1
 <li><a href="https://instagram.com/thechogachannel">Instagram @thechogachannel</a></li>
 <li><a href="/book/">The book</a> on Amazon</li></ul></div></section>''')
 
+# LETTER
+page('/letter/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a week from VictoriAnn Mellah with a free chair yoga class and news about live classes.',f'''
+<div class="pagehead"><div class="wrap"><p class="eyebrow">Free weekly email</p><h1>{LETTER}</h1><p class="lead">A little Choga in your inbox: a new free class, a breathing break, and what's coming up. Written by VictoriAnn, from Envigado.</p></div></div>
+{signup('letter')}
+<section class="band"><div class="wrap narrow"><h2>What you can expect</h2><ul>
+<li>About one email a week. Never more than two.</li>
+<li>Free classes first. Paid classes, the book and trainings are mentioned, never pushed.</li>
+<li>Every email has a one-click unsubscribe link.</li>
+<li>We don't sell or share your email address.</li></ul></div></section>''')
+
+# PRIVACY (Ley 1581 de 2012 / Decreto 1377 de 2013). Placeholders in [brackets] are filled by the owner before launch.
+page('/privacy/','Privacy notice · Choga','How Wholistic Journey collects and uses personal data on thechogachannel.com, and how to exercise your rights under Colombian law (Ley 1581 de 2012).',f'''
+<div class="pagehead"><div class="wrap narrow"><h1>Privacy notice</h1><p class="lead">The short version: we only collect what you send us, we use it to send you what you asked for, and you can ask us to stop or delete it at any time.</p><p class="note">Last updated: [date of publication]</p></div></div>
+<section class="band"><div class="wrap narrow prose">
+<h2>Who is responsible for your data</h2>
+<p>Wholistic Journey ([legal name and NIT / ID number]), [postal address], Envigado, Antioquia, Colombia. Email: <a href="mailto:{MAIL}">{MAIL}</a>. This notice follows Colombian data protection law (Ley 1581 de 2012 and Decreto 1377 de 2013, now part of Decreto 1074 de 2015).</p>
+<h2>What we collect and why</h2>
+<ul>
+<li><b>{LETTER} sign-up:</b> your email address, the page you signed up on, and the date and record of your consent. Used only to send you the newsletter and to keep proof that you said yes.</li>
+<li><b>Emails you send us:</b> your name, email address and what you write. Used to reply to you and, if you ask, to arrange classes, Choga at Work sessions or trainings.</li>
+<li><b>Bookings:</b> when you book a call through Calendly, Calendly collects the details on its form under its own privacy policy, and shares them with us so we can meet you.</li>
+<li><b>Site statistics:</b> we use Cloudflare Web Analytics, which counts visits without cookies and without identifying you.</li>
+</ul>
+<p>We do not collect health information through this website. Please don't send medical details by email; if a class needs adapting, a short note like "recovering from knee surgery" is enough, and your care team stays your source of medical advice.</p>
+<p>We never sell or rent your personal data.</p>
+<h2>Cookies</h2>
+<p>This site does not set advertising or tracking cookies. Sites we link to, like YouTube, Instagram, Insight Timer, Amazon and Calendly, have their own cookie and privacy policies.</p>
+<h2>Who helps us process it</h2>
+<p>We use a few trusted services to run the site and newsletter: Kit (newsletter, United States), Cloudflare (hosting and email forwarding), Google (email inbox) and Calendly (bookings). Some of them store data outside Colombia. By signing up, you authorise that transfer for the purposes above. Each service protects data under its own terms.</p>
+<h2>How long we keep it</h2>
+<p>Newsletter data is kept while you are subscribed. When you unsubscribe we keep only the record of your consent and of your unsubscribe, as proof. Emails are kept as long as needed to help you, and no longer than [period, e.g. 2 years] after our last contact unless the law requires longer.</p>
+<h2>Your rights</h2>
+<p>You can at any time: know what data we hold about you; update or correct it; ask for proof of your consent; be told how we used it; withdraw your consent or ask us to delete your data (unless a legal duty requires us to keep it); and file a complaint with Colombia's Superintendencia de Industria y Comercio (SIC) after first contacting us.</p>
+<h2>How to use your rights</h2>
+<p>Write to <a href="mailto:{MAIL}">{MAIL}</a> with your name, the email address you used, and what you would like. We answer questions within 10 business days and requests to correct, update or delete within 15 business days, as the law requires. To leave the newsletter, use the unsubscribe link in any email.</p>
+<h2>Children</h2>
+<p>{LETTER} is for adults. Families who want classes for children can write to us.</p>
+<h2>Changes</h2>
+<p>If we change how we use your data in a meaningful way, we'll update this page and tell subscribers by email.</p>
+</div></section>''')
+
 css='''
-:root{--green:#2F5D50;--clay:#B5573B;--coffee:#3E2C23;--gold:#E8A93B;--orchid:#7B5A8C;--cream:#FAF5EC;--white:#fff}
+:root{--green:#2F5D50;--clay:#B5573B;--coffee:#3E2C23;--gold:#E8A93B;--plum:#5B2150;--violet:#8E4FB0;--lavender:#B973E3;--lavender-tint:#F3E8FA;--amber:#E4833F;--cream:#FAF5EC;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--coffee);font:18px/1.6 Nunito,Arial,sans-serif}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .45em}
-h1{font-size:clamp(36px,5.5vw,58px);color:var(--green)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:25px;color:var(--green)}
+h1{font-size:clamp(36px,5.5vw,58px);color:var(--plum)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:25px;color:var(--green)}
 a{color:var(--green)}img{max-width:100%;display:block}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{padding:16px 0;border-bottom:1px solid #eadfcf;background:var(--cream)}
+header{padding:10px 0;border-bottom:3px solid var(--lavender);background:var(--cream)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:"DM Serif Display",Georgia,serif;font-size:30px}
+.logo img{width:72px;height:72px;display:block}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);font-family:"DM Serif Display",Georgia,serif;font-size:30px}
 nav{display:flex;flex-wrap:wrap;gap:4px 18px}nav a{text-decoration:none;font-weight:700;font-size:16px}nav a[aria-current]{border-bottom:3px solid var(--gold)}
 .hero{padding:44px 0 56px}.hero .wrap,.split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
 .pagehead{padding:44px 0 36px}
-.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700;color:var(--clay);margin:0 0 8px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:700;color:var(--violet);margin:0 0 8px}
 .lead{font-size:21px;max-width:36em}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
 .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px}
 .btn.primary{background:var(--clay);color:#fff}.btn.ghost{border:2px solid var(--green);color:var(--green)}.btn.light{background:var(--cream);color:var(--green)}
-.photo{border-radius:28px;overflow:hidden;background:var(--green);aspect-ratio:4/5}.photo.tall{aspect-ratio:4/5}
+.photo{border-radius:28px;overflow:hidden;background:var(--green);aspect-ratio:4/5}.hero .photo{box-shadow:0 0 0 4px var(--cream),0 0 0 8px var(--lavender)}.photo.tall{aspect-ratio:4/5}
 .photo img{width:100%;height:100%;object-fit:cover}
 .cover img{max-width:340px;margin:auto;border-radius:8px;box-shadow:0 12px 30px rgba(62,44,35,.25)}
 section{padding:56px 0}.band{background:var(--white)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}.cards.two{grid-template-columns:1fr 1fr}
 .card{background:var(--cream);border-radius:20px;padding:24px;border-top:6px solid var(--green)}
-.card.clay{border-color:var(--clay)}.card.orchid{border-color:var(--orchid)}
+.card.clay{border-color:var(--clay)}.card.orchid{border-color:var(--plum)}.card.lavender{border-color:var(--lavender)}
 .steps{padding-left:22px}.steps li{margin-bottom:10px}
 .who{columns:2;padding-left:20px}.who li{break-inside:avoid;margin-bottom:6px}
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -244,7 +311,15 @@ blockquote{margin:0 0 8px;font-size:17px}figcaption{font-weight:700;font-size:15
 .green{background:var(--green);color:var(--cream)}.green h2,.green h3{color:var(--cream)}.green a{color:var(--gold)}.green .btn.light{color:var(--green)}
 footer{padding:32px 0;font-size:15px}footer p a,.card>a,.cards a:not(.btn){display:inline-block;padding:10px 0}
 :focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:4px}.note{font-size:15px;opacity:.9}
-@media(max-width:780px){.hero .wrap,.split,.cards,.cards.two,.quotes{grid-template-columns:1fr}.who{columns:1}.gallery{grid-template-columns:1fr 1fr}.photo{aspect-ratio:4/3}}
+@font-face{font-family:"DM Serif Display";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display-400-latin.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/nunito-latin.woff2) format("woff2")}
+.narrow>*{max-width:740px}.prose h2{font-size:28px;margin-top:1.4em}
+.letter{background:var(--plum);color:var(--cream);border-top:6px solid var(--gold)}.letter h2{color:var(--cream)}.letter a:not(.btn){color:var(--lavender-tint)}.letter .btn.primary{background:var(--gold);color:var(--coffee)}.letter .signup input[type=email]{border-color:var(--lavender)}
+.signup label{font-weight:700;display:block;margin-bottom:6px}.signup .row{display:flex;gap:10px;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 240px;min-height:48px;padding:10px 16px;border:2px solid var(--green);border-radius:999px;font:inherit;background:#fff}
+.signup button{border:0;cursor:pointer;font:inherit;font-weight:700}
+.signup .consent{font-weight:400;font-size:15px;display:flex;gap:10px;align-items:flex-start;margin-top:14px}.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+@media(max-width:780px){.hero .photo{order:-1;aspect-ratio:16/10}.hero .photo img{object-position:60% 15%}.hero{padding-top:20px}.hero .wrap,.split,.cards,.cards.two,.quotes{grid-template-columns:1fr}.who{columns:1}.gallery{grid-template-columns:1fr 1fr}.photo{aspect-ratio:4/3}}
 '''
 open(OUT+'/style.css','w').write(css)
 open(OUT+'/favicon.svg','w').write(MARK.replace('width="40" height="40" ','').replace('aria-hidden="true"','xmlns="http://www.w3.org/2000/svg"'))
@@ -275,6 +350,6 @@ open(OUT+'/_redirects','w').write(f'''/book-amazon https://www.amazon.com/dp/B0H
 ''')
 
 # SEO basics
-pages=['/','/classes/','/book/','/work/','/about/','/faq/','/contact/']
+pages=['/','/classes/','/book/','/work/','/about/','/faq/','/contact/','/letter/','/privacy/']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://thechogachannel.com{p}</loc></url>' for p in pages)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://thechogachannel.com/sitemap.xml\n')
