@@ -4,9 +4,9 @@ Six workflows, all built to **save time without ever posting or emailing custome
 
 | Workflow | Trigger | What it does | Reaches customers? |
 |---|---|---|---|
-| Choga · New video announcer (drafts only) | New video in the YouTube RSS feed | Claude drafts a Choga Letter email, Instagram caption and WhatsApp post in VictoriAnn's voice, runs a health-claim check, and saves everything as a Gmail **draft** | No (draft) |
+| Choga · New video announcer (drafts only) | New video in the YouTube RSS feed | Claude drafts a Choga Notes email, Instagram caption and WhatsApp post in VictoriAnn's voice, runs a health-claim check, and saves everything as a Gmail **draft** | No (draft) |
 | Choga · Consent log (Ley 1581) | Subscriber confirms in Kit | Writes proof of consent (time, page, checkbox, method, privacy link) to a private Google Sheet | No |
-| Choga · Weekly scoreboard | Mondays 07:00 | YouTube subscribers/views/videos + Choga Letter subscribers → Google Sheet + summary email to the owner | No |
+| Choga · Weekly scoreboard | Mondays 07:00 | YouTube subscribers/views/videos + Choga Notes subscribers → Google Sheet + summary email to the owner | No |
 | Choga · Monthly site sweep | First Monday, 08:00 | Checks every page and short link, scans page text for health-claim words, emails one report | No |
 | Choga · Uptime check | Hourly | Emails the owner only when the site is down | No |
 | Choga · Export workflows to GitHub | Sundays 22:00 | Exports these workflows (credentials stripped) into this folder | No |

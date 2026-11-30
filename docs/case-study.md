@@ -6,13 +6,13 @@
 **Budget:** domain only (about USD 10/year); everything else on free tiers
 
 ## The challenge
-- **A scattered brand.** Three names were in use (Wholistic Journey, Namastay Seated, Yoga Mobile Studio), and the old site leaned on stale schedules.
+- **A scattered brand.** Three names were in use (Wholistic Journey, NamaStay Seated, Yoga Mobile Studio), and the old site leaned on stale schedules.
 - **No way to stay in touch.** Visitors had no option to join an email list, so anyone who wasn't ready to book was simply lost.
 - **Sensitive subject matter.** Many students are recovering from surgery or illness, so every word had to stay clear of medical claims.
 - **Colombian privacy law.** Ley 1581 requires prior, express and informed consent before collecting an email address.
 
 ## Approach
-1. **Brand audit and architecture.** One master brand, **Choga**, with VictoriAnn as its face and Envigado as its home. The other names became program lines: Namastay Seated, Choga Recovery, Choga at Work and Teacher Training. The tagline is her own words: "Come as you are. Bring a chair."
+1. **Brand audit and architecture.** One master brand, **Choga**, with VictoriAnn as its face and Envigado as its home. The other names became program lines: NamaStay Seated, Choga Recovery, Choga at Work and Teacher Training. The tagline is her own words: "Come as you are. Bring a chair."
 2. **Style guide for every channel:** YouTube, Instagram, Facebook, Insight Timer, WhatsApp and email.
 3. **Static site, no framework.** A 300-line Python generator builds the pages. The site is hosted on Cloudflare from GitHub, so every push deploys.
 4. **Expert review in four parts:** design, accessibility (WCAG 2.2 AA basics), SEO and conversion. Each fix was then re-tested in a real browser at phone and desktop widths.
@@ -42,7 +42,7 @@
 
 ## Results to add after launch
 - PageSpeed scores for mobile and desktop.
-- Choga Letter sign-up rate.
+- Choga Notes sign-up rate.
 - Search Console impressions and click-through rate (target: 3% by day 90).
 - Weekly engaged audience (from the n8n scoreboard).
 

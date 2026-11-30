@@ -42,10 +42,10 @@ On GitHub, open **"Website review updates: sign-up, privacy, fonts, phone layout
 
 3. Google will ask to verify by video or postcard. Follow its steps.
 
-## 8. Kit (The Choga Letter)
+## 8. Kit (The Choga Notes)
 1. Create a free account at kit.com, ideally with the email VictoriAnn will send from.
 2. Kit asks for a mailing address for the email footer, as the law requires. Use a business or P.O. address, not a home address if you can avoid it.
-3. Go to **Grow**, then **Landing Pages & Forms**, then **Create new**, choose **Form** then **Inline**, and name it "The Choga Letter".
+3. Go to **Grow**, then **Landing Pages & Forms**, then **Create new**, choose **Form** then **Inline**, and name it "The Choga Notes".
 4. In the form's **Settings**:
    - Turn **Send incentive email** on. This is the double opt-in, where people click to confirm.
    - Write the confirmation email in VictoriAnn's voice.
