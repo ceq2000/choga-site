@@ -6,8 +6,8 @@ YT='https://youtube.com/@TheChogaChannel'; IT='https://insighttimer.com/VictoriA
 MAIL='hello@thechogachannel.com'
 # Kit (free plan) form id, from the form's embed code: https://app.kit.com/forms/<ID>/subscriptions
 # Leave empty until the Kit account and form exist; the sign-up then falls back to an email link.
-KIT_FORM_ID=os.environ.get('KIT_FORM_ID','10261085')  # Kit form "The Choga Letter – website" (double opt-in on)
-LETTER='The Choga Letter'
+KIT_FORM_ID=os.environ.get('KIT_FORM_ID','10261085')  # Kit form "Choga Notes – website" (double opt-in on)
+LETTER='Choga Notes'
 MARK='<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2F5D50"/><path d="M20 18v28M20 34h22v12M42 34V30" stroke="#FAF5EC" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="26" cy="20" r="5" fill="#E8A93B"/><circle cx="35" cy="22" r="4" fill="#B5573B"/></svg>'
 def img(name,alt,cls='',eager=False):
     load='fetchpriority="high"' if eager else 'loading="lazy"'
@@ -34,7 +34,7 @@ def page(path,title,desc,body):
 <footer><div class="wrap">
 <p><a href="{YT}">YouTube</a> · <a href="https://instagram.com/thechogachannel">Instagram</a> · <a href="https://www.facebook.com/WholisticJourney.co/">Facebook</a> · <a href="{IT}">Insight Timer</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
 <p class="note">Choga is a gentle movement practice that complements medical care; it does not replace it. Check with your doctor or physical therapist before starting, especially after surgery or injury, move within your own range, and stop if anything hurts.</p>
-<p><a href="/letter/">Get {LETTER}</a> · <a href="/privacy/">Privacy</a></p>
+<p><a href="/notes/">Get {LETTER}</a> · <a href="/privacy/">Privacy</a></p>
 <p class="note">© 2026 Wholistic Journey · Envigado, Antioquia, Colombia · Classes are taught in English.</p>
 </div></footer>
 <script>document.querySelectorAll('img[data-old]').forEach(function(i){{i.addEventListener('error',function(){{if(i.dataset.old&&i.src!==i.dataset.old){{i.src=i.dataset.old;i.dataset.old='';}}}});}});</script>
@@ -89,7 +89,7 @@ page('/','Choga · Chair yoga with VictoriAnn','Choga is chair yoga for real bod
 <section class="band"><div class="wrap">
 <h2>Three ways to practice</h2>
 <div class="cards">
-<div class="card lavender"><h3>Namastay Seated</h3><p>Free everyday chair yoga and breathing on The Choga Channel, for any age, any desk, any day.</p><a href="{YT}">Watch on YouTube →</a></div>
+<div class="card lavender"><h3>NamaStay Seated</h3><p>Free everyday chair yoga and breathing on The Choga Channel, for any age, any desk, any day.</p><a href="{YT}">Watch on YouTube →</a></div>
 <div class="card clay"><h3>Live with VictoriAnn</h3><p>Live online Choga classes on Insight Timer, plus private and group classes. USD 25 or COP 80,000 a class.</p><a href="/classes/">See classes →</a></div>
 <div class="card orchid"><h3>The book</h3><p><i>Choga: Rehabilitation Chair Yoga</i> puts a full seated practice beside your favourite chair, in as little as five minutes.</p><a href="/book/">About the book →</a></div>
 </div></div></section>
@@ -123,7 +123,7 @@ page('/classes/','Online chair yoga classes · Choga','Live online Choga chair y
 </div></section>
 <section class="band"><div class="wrap cards two">
 <div class="card"><h3>Private and group classes</h3><p>One-to-one, family, care-community and company classes, online or in Envigado and the Medellín area. Book a free 15-minute chat and VictoriAnn will send you a quote.</p><a class="btn primary" href="{CAL}">Book a free 15-minute chat</a></div>
-<div class="card clay"><h3>Free on YouTube</h3><p>Prefer to practice in your own time? Namastay Seated classes are free on The Choga Channel.</p><a class="btn ghost" href="{YT}">Visit The Choga Channel</a></div>
+<div class="card clay"><h3>Free on YouTube</h3><p>Prefer to practice in your own time? NamaStay Seated classes are free on The Choga Channel.</p><a class="btn ghost" href="{YT}">Visit The Choga Channel</a></div>
 </div></section>''')
 
 # BOOK
@@ -244,7 +244,7 @@ page('/contact/thanks/','Message sent · Choga','Thank you for writing to Victor
 <div class="pagehead"><div class="wrap narrow"><h1>Thank you. Your message is on its way.</h1><p class="lead">VictoriAnn usually writes back within two working days, from {MAIL}.</p><p><a class="btn primary" href="/">Back to the home page</a> <a class="btn" href="{YT}">Try a free class meanwhile</a></p></div></div>''')
 
 # LETTER
-page('/letter/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a week from VictoriAnn Mellah with a free chair yoga class and news about live classes.',f'''
+page('/notes/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a week from VictoriAnn Mellah with a free chair yoga class and news about live classes.',f'''
 <div class="pagehead"><div class="wrap"><p class="eyebrow">Free weekly email</p><h1>{LETTER}</h1><p class="lead">A little Choga in your inbox: a new free class, a breathing break, and what's coming up. Written by VictoriAnn, from Envigado.</p></div></div>
 {signup('letter')}
 <section class="band"><div class="wrap narrow"><h2>What you can expect</h2><ul>
@@ -253,10 +253,10 @@ page('/letter/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a w
 <li>Every email has a one-click unsubscribe link.</li>
 <li>We don't sell or share your email address.</li></ul></div></section>''')
 
-page('/letter/thanks/',f'Check your email · {LETTER}',f'One more step to join {LETTER}.',f'''
+page('/notes/thanks/',f'Check your email · {LETTER}',f'One more step to join {LETTER}.',f'''
 <div class="pagehead"><div class="wrap narrow"><p class="eyebrow">One more step</p><h1>Check your email to confirm.</h1><p class="lead">We've just sent you a short email. Tap the button inside to confirm, and {LETTER} will start arriving. If it isn't there in a few minutes, look in your spam or "Promotions" folder.</p><p><a class="btn primary" href="{YT}">Try a free class meanwhile</a> <a class="btn" href="/">Back to the home page</a></p></div></div>''')
 
-page('/letter/welcome/',f'Welcome to {LETTER}',f'You are subscribed to {LETTER}.',f'''
+page('/notes/welcome/',f'Welcome to {LETTER}',f'You are subscribed to {LETTER}.',f'''
 <div class="pagehead"><div class="wrap narrow"><p class="eyebrow">You're in</p><h1>Welcome to {LETTER}.</h1><p class="lead">Thank you for confirming. Your first letter from VictoriAnn arrives with the next weekly send. Until then, take a seat and try a free class.</p><p><a class="btn primary" href="{YT}">Watch a free class</a> <a class="btn" href="/classes/">See live classes</a></p></div></div>''')
 
 # PRIVACY (Ley 1581 de 2012 / Decreto 1377 de 2013). Placeholders in [brackets] are filled by the owner before launch.
@@ -359,7 +359,9 @@ https://www.wholisticjourney.co/images/paypal-qr.png
 https://www.wholisticjourney.co/images/bancolombia-qr-80000.png
 Until you do, the pages load these photos straight from wholisticjourney.co, so they still show.
 ''')
-open(OUT+'/_redirects','w').write(f'''/book-amazon https://www.amazon.com/dp/B0HLC9CJMN 302
+open(OUT+'/_redirects','w').write(f'''/letter/* /notes/:splat 301
+/letter /notes/ 301
+/book-amazon https://www.amazon.com/dp/B0HLC9CJMN 302
 /youtube {YT} 302
 /instagram https://instagram.com/thechogachannel 302
 /facebook https://www.facebook.com/WholisticJourney.co/ 302
@@ -373,6 +375,6 @@ open(OUT+'/_redirects','w').write(f'''/book-amazon https://www.amazon.com/dp/B0H
 ''')
 
 # SEO basics
-pages=['/','/classes/','/book/','/work/','/about/','/faq/','/contact/','/letter/','/privacy/']
+pages=['/','/classes/','/book/','/work/','/about/','/faq/','/contact/','/notes/','/privacy/']
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://thechogachannel.com{p}</loc></url>' for p in pages)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: https://thechogachannel.com/sitemap.xml\n')

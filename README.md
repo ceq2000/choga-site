@@ -6,7 +6,7 @@ Source for **[thechogachannel.com](https://thechogachannel.com)**, the home of C
 
 ## Case study
 
-**Challenge.** A yoga teacher with 16 years of teaching, a published book and a loyal local following had a scattered brand: three business names (Wholistic Journey, Namastay Seated, Yoga Mobile Studio), an older site with stale schedules, no email list, and close to zero budget.
+**Challenge.** A yoga teacher with 16 years of teaching, a published book and a loyal local following had a scattered brand: three business names (Wholistic Journey, NamaStay Seated, Yoga Mobile Studio), an older site with stale schedules, no email list, and close to zero budget.
 
 **My role.** Product lead and builder. I directed a team of 16 specialised AI agent roles (brand strategist, compliance reviewer, SEO, content, and others). A person approved every publish, every spend and every health-related claim.
 
