@@ -169,7 +169,7 @@ page('/work/','Choga at Work · Desk yoga and breath breaks','Choga at Work: des
 <div class="card orchid"><h3>Live keynote</h3><p>VictoriAnn on stage, leading a whole room through desk yoga from their seats at your conference, offsite or retreat.</p></div>
 </div></div></section>
 <section><div class="wrap split"><div><h2>Why VictoriAnn</h2>
-<p>Sixteen years of teaching yoga, two to three classes a day, in community rooms, care communities, companies, parks and beaches. For more than 15 years she has also worked with corporate and private clients on their wellness goals.</p>
+<p>Sixteen years of teaching yoga, two to three classes a day, in community rooms, care communities, companies, parks and beaches. For 16 years she has also worked with corporate and private clients on their wellness goals.</p>
 {quotes(4)[:0]}<figure class="single"><blockquote>“VictoriAnn comes to our Community twice a month and our residents thoroughly enjoy their Yoga class. The room is always jammed pack and they are eager to get started.”</blockquote><figcaption>Lisa, Community Program Director</figcaption></figure></div>
 <div class="photo tall">{img('outdoor-class.jpg','VictoriAnn smiling on a low outdoor stage while a large class practices on the lawn behind her')}</div></div></section>''')
 
