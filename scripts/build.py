@@ -178,7 +178,7 @@ page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practis
 <div class="hero"><div class="wrap">
 <div><p class="eyebrow">Founder and teacher</p><h1>Hi, I'm VictoriAnn.</h1>
 <p class="lead">I've practised yoga for nearly 30 years and taught it for 16. These days I teach a gentle, seated practice I created, because I believe every body deserves a way in.</p>{CTA_LIVE}</div>
-<div class="photo">{img('victoriann-meditation.jpg','VictoriAnn seated outdoors in white with palms together at her heart, a lake and hills behind her')}</div></div></div>
+<div class="photo">{img('victoriann-guiding.jpg','VictoriAnn guiding a seated class, arms stretched overhead with her students')}</div></div></div>
 <section class="band"><div class="wrap split"><div>
 <h2>How it began</h2>
 <p>I came to teaching from a career in law, where I kept noticing how much easier life gets when people can breathe deeply and handle stress. I trained as a yoga teacher in 2010, and in 2011 I started Yoga Mobile Studio to bring yoga to people who couldn't get to traditional studios: community rooms, care communities, companies, parks and beaches.</p>
@@ -350,7 +350,6 @@ os.makedirs(OUT+'/images',exist_ok=True)
 if False: open(OUT+'/images/PUT-PHOTOS-HERE.txt','w').write('''Save these files from the old site into this folder (right-click each link, "Save link as", keep the same file name):
 https://www.wholisticjourney.co/images/victoriann-guiding.jpg
 https://www.wholisticjourney.co/images/class-arms-raised.jpg
-https://www.wholisticjourney.co/images/victoriann-meditation.jpg
 https://www.wholisticjourney.co/images/outdoor-class.jpg
 https://www.wholisticjourney.co/images/beach-class.jpg
 https://www.wholisticjourney.co/images/victoriann-lunge.jpg
