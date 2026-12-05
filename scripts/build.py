@@ -85,7 +85,7 @@ page('/','Choga · Chair yoga with VictoriAnn','Choga is chair yoga for real bod
 {CTA_FREE}</div>
 <div class="photo">{img('victoriann-guiding.jpg','VictoriAnn Mellah guiding a seated class with both arms stretched overhead',eager=True)}</div>
 </div></div>
-<div class="strip"><div class="wrap"><span>16 years teaching</span><span>Author of <i>Choga: Rehabilitation Chair Yoga</i></span><span>Voted #1 for Yoga by readers of <i>Fairfield Living</i>, Fairfield County, CT (2019)</span><span>Teaching from Envigado, Colombia</span></div></div>
+<div class="strip"><div class="wrap"><span>16 years teaching</span><span>Author of <i>Choga: Rehabilitation Chair Yoga</i></span><span>Voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> (2019)</span><span>Teaching from Envigado, Colombia</span></div></div>
 <section class="band"><div class="wrap">
 <h2>Three ways to practice</h2>
 <div class="cards">
@@ -169,7 +169,7 @@ page('/work/','Choga at Work · Desk yoga and breath breaks','Choga at Work: des
 <div class="card orchid"><h3>Live keynote</h3><p>VictoriAnn on stage, leading a whole room through desk yoga from their seats at your conference, offsite or retreat.</p></div>
 </div></div></section>
 <section><div class="wrap split"><div><h2>Why VictoriAnn</h2>
-<p>Sixteen years of teaching yoga, two to three classes a day, in community rooms, care communities, companies, parks and beaches. For more than 15 years she has also worked with corporate and private clients on their wellness goals.</p>
+<p>Sixteen years of teaching yoga, two to three classes a day, in community rooms, care communities, companies, parks and beaches. For 16 years she has also worked with corporate and private clients on their wellness goals.</p>
 {quotes(4)[:0]}<figure class="single"><blockquote>“VictoriAnn comes to our Community twice a month and our residents thoroughly enjoy their Yoga class. The room is always jammed pack and they are eager to get started.”</blockquote><figcaption>Lisa, Community Program Director</figcaption></figure></div>
 <div class="photo tall">{img('outdoor-class.jpg','VictoriAnn smiling on a low outdoor stage while a large class practices on the lawn behind her')}</div></div></section>''')
 
@@ -182,7 +182,7 @@ page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practis
 <section class="band"><div class="wrap split"><div>
 <h2>How it began</h2>
 <p>I came to teaching from a career in law, where I kept noticing how much easier life gets when people can breathe deeply and handle stress. I trained as a yoga teacher in 2010, and in 2011 I started Yoga Mobile Studio to bring yoga to people who couldn't get to traditional studios: community rooms, care communities, companies, parks and beaches.</p>
-<p>Chair yoga captured my heart because anyone can do it. That same year, 2011, I created Choga, a practice done entirely seated, with mindful breathing and a restful meditation. It's for people with limited mobility, people in recovery, and anyone who simply prefers to practise sitting down. In 2019, readers of <i>Fairfield Living</i> voted Yoga Mobile Studio #1 for Yoga in Fairfield County, Connecticut.</p>
+<p>Chair yoga captured my heart because anyone can do it. That same year, 2011, I created Choga, a practice done entirely seated, with mindful breathing and a restful meditation. It's for people with limited mobility, people in recovery, and anyone who simply prefers to practise sitting down. My studio was voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> in 2019, a distinction based entirely on client voting.</p>
 <p>Today I live in Envigado, Colombia, and its mountains and gardens inspire the work. When I'm not teaching, you'll find me on a motorcycle, on a hiking trail, in the pool or in my garden. I love to cook, I write, and yes, I'm a bookworm.</p></div>
 <div><h2>Training</h2><ul>
 <li>200-hour yoga teacher training, Kaia Yoga, Greenwich CT (2010)</li>
@@ -191,7 +191,7 @@ page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practis
 <li>50-hour pranayama and 30-hour Yoga Nidra teacher trainings (2023)</li>
 <li>Breathwork teacher training (2023)</li>
 <li>Holistic health and wellness coach (2024)</li>
-<li>Author of <i>Choga: Rehabilitation Chair Yoga</i> and of a teacher training manual for chair yoga</li><li>Voted #1 for Yoga by readers of <i>Fairfield Living</i>, Fairfield County, CT (Readers’ Picks, May/June 2019), as Yoga Mobile Studio</li></ul>
+<li>Author of <i>Choga: Rehabilitation Chair Yoga</i> and of a teacher training manual for chair yoga</li><li>Voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> in 2019, based entirely on client voting</li></ul>
 <p class="note">These are movement and wellness trainings, not medical licences.</p></div></div></section>
 <section><div class="wrap"><h2>The journey so far</h2>
 <div class="gallery">{img('beach-class.jpg','A morning class on the beach, everyone reaching one arm overhead beside the water')}{img('class-arms-raised.jpg','A seated group class in a community room, all with arms raised')}{img('outdoor-class.jpg','Teaching on a park lawn with the class behind')}{img('victoriann-lunge.jpg','VictoriAnn in a low lunge, one arm reaching to the sky, a lake and hills behind')}</div>
