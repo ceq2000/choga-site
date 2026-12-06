@@ -174,10 +174,10 @@ page('/work/','Choga at Work · Desk yoga and breath breaks','Choga at Work: des
 <div class="photo tall">{img('outdoor-class.jpg','VictoriAnn smiling on a low outdoor stage while a large class practices on the lawn behind her')}</div></div></section>''')
 
 # ABOUT
-page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practised yoga for nearly 30 years and has taught since 2010. She created Choga and teaches from Envigado, Colombia.',f'''
+page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practised yoga since 1998 and has taught since 2010. She created Choga and teaches from Envigado, Colombia.',f'''
 <div class="hero"><div class="wrap">
 <div><p class="eyebrow">Founder and teacher</p><h1>Hi, I'm VictoriAnn.</h1>
-<p class="lead">I've practised yoga for nearly 30 years and have taught it since 2010. These days I teach a gentle, seated practice I created, because I believe every body deserves a way in.</p>{CTA_LIVE}</div>
+<p class="lead">I've practised yoga since 1998 and have taught it since 2010. These days I teach a gentle, seated practice I created, because I believe every body deserves a way in.</p>{CTA_LIVE}</div>
 <div class="photo">{img('victoriann-guiding.jpg','VictoriAnn guiding a seated class, arms stretched overhead with her students')}</div></div></div>
 <section class="band"><div class="wrap split"><div>
 <h2>How it began</h2>
@@ -203,7 +203,7 @@ faqs=[("Do I need special equipment?","Just a regular chair, the kind already in
 ("What if I have zero flexibility?","Perfect, that's exactly who Choga is built for. We breathe and stretch within whatever range your body has today. No judgement, no pretzel poses."),
 ("Is this only for older or disabled people?","No. It's for all ages and abilities: anyone who wants gentle, seated movement, including people with limited mobility and people who simply don't want a \"yoga body\" workout."),
 ("I'm recovering from surgery or living with a health condition. Can I join?","Choga is a gentle wellness practice that complements medical care; it isn't medical treatment. Please check with your doctor or physical therapist first, move within your own range, and stop if anything hurts. VictoriAnn will gladly offer alternatives in class."),
-("Who's teaching?",f"VictoriAnn Mellah has practised yoga for nearly 30 years and has taught since 2010. She trained at 200 hours in 2010 and has since trained in chair yoga, pranayama, breathwork and Yoga Nidra, and as a holistic health and wellness coach. She is the author of <i>Choga: Rehabilitation Chair Yoga</i>. <a href=\"/about/\">More about VictoriAnn</a>."),
+("Who's teaching?",f"VictoriAnn Mellah has practised yoga since 1998 and has taught since 2010. She trained at 200 hours in 2010 and has since trained in chair yoga, pranayama, breathwork and Yoga Nidra, and as a holistic health and wellness coach. She is the author of <i>Choga: Rehabilitation Chair Yoga</i>. <a href=\"/about/\">More about VictoriAnn</a>."),
 ("What happens in a class?","You take a seat with your feet grounded. We open with mindful breathing, move through gentle, guided stretches paced for your body, and close with a restful Yoga Nidra meditation."),
 ("Where are the classes?",f"Live classes are online through <a href=\"{IT}\">Insight Timer</a>. Free classes are on <a href=\"{YT}\">The Choga Channel</a> on YouTube. Private, group and company classes can be online or in Envigado and the Medellín area. <a href=\"/classes/\">See classes</a>."),
 ("How much is a class and how do I pay?","Live classes are USD 25 (PayPal) or COP 80,000 (Bancolombia QR). The QR codes are on the <a href=\"/classes/\">Classes page</a>. Write to VictoriAnn if you'd like to reserve a spot."),
