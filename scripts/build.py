@@ -12,7 +12,7 @@ MARK='<svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect w
 def img(name,alt,cls='',eager=False):
     load='fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img class="{cls}" src="/images/{name}" alt="{alt}" {load} data-old="{OLD}{name}">'
-LD={'/':'''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"VictoriAnn Mellah","jobTitle":"Yoga teacher and creator of Choga","url":"https://thechogachannel.com/","address":{"@type":"PostalAddress","addressLocality":"Envigado","addressRegion":"Antioquia","addressCountry":"CO"},"sameAs":["https://youtube.com/@TheChogaChannel","https://instagram.com/thechogachannel","https://insighttimer.com/VictoriAnn","https://www.facebook.com/WholisticJourney.co/"]}</script>''','/book/':'''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Choga: Rehabilitation Chair Yoga for Recovery from Surgery, Illness, and Life's Hardest Seasons","author":{"@type":"Person","name":"VictoriAnn Mellah"},"bookFormat":["https://schema.org/EBook","https://schema.org/Paperback"],"url":"https://thechogachannel.com/book/","sameAs":"https://www.amazon.com/dp/B0HLC9CJMN"}</script>'''}
+LD={'/':'''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"VictoriAnn Mellah","jobTitle":"Yoga teacher and creator of Choga","url":"https://thechogachannel.com/","address":{"@type":"PostalAddress","addressRegion":"Antioquia","addressCountry":"CO"},"sameAs":["https://youtube.com/@TheChogaChannel","https://instagram.com/thechogachannel","https://insighttimer.com/VictoriAnn","https://www.facebook.com/WholisticJourney.co/"]}</script>''','/book/':'''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"Choga: Rehabilitation Chair Yoga for Recovery from Surgery, Illness, and Life's Hardest Seasons","author":{"@type":"Person","name":"VictoriAnn Mellah"},"bookFormat":["https://schema.org/EBook","https://schema.org/Paperback"],"url":"https://thechogachannel.com/book/","sameAs":"https://www.amazon.com/dp/B0HLC9CJMN"}</script>'''}
 NAV=[('/classes/','Classes'),('/book/','The book'),('/work/','Choga at Work'),('/about/','About'),('/faq/','FAQ'),('/contact/','Contact')]
 def page(path,title,desc,body):
     ld=LD.get(path,"")
@@ -33,9 +33,9 @@ def page(path,title,desc,body):
 </main>
 <footer><div class="wrap">
 <p><a href="{YT}">YouTube</a> · <a href="https://instagram.com/thechogachannel">Instagram</a> · <a href="https://www.facebook.com/WholisticJourney.co/">Facebook</a> · <a href="{IT}">Insight Timer</a> · <a href="mailto:{MAIL}">{MAIL}</a></p>
-<p class="note">Choga is a gentle movement practice that complements medical care; it does not replace it. Check with your doctor or physical therapist before starting, especially after surgery or injury, move within your own range, and stop if anything hurts.</p>
+<p class="note">Choga is a restorative movement practice that complements medical care; it does not replace it. Check with your doctor or physical therapist before starting, especially after surgery or injury, move within your own range, and stop if anything hurts.</p>
 <p><a href="/notes/">Get {LETTER}</a> · <a href="/privacy/">Privacy</a></p>
-<p class="note">© 2026 Wholistic Journey · Envigado, Antioquia, Colombia · Classes are taught in English.</p>
+<p class="note">© 2026 Wholistic Journey · Made in Colombia with love · Classes are taught in English.</p>
 </div></footer>
 <script>document.querySelectorAll('img[data-old]').forEach(function(i){{i.addEventListener('error',function(){{if(i.dataset.old&&i.src!==i.dataset.old){{i.src=i.dataset.old;i.dataset.old='';}}}});}});</script>
 </body></html>'''
@@ -72,20 +72,20 @@ def quotes(n):
 STEPS='''<ol class="steps">
 <li><b>Take a seat.</b> Settle into your chair with your feet grounded. No mat, nothing to prepare.</li>
 <li><b>Breathe together.</b> We open with slow, mindful breathing to help you arrive.</li>
-<li><b>Gentle, guided movement.</b> Seated stretches paced for your body. Nothing to keep up with, nothing is a test.</li>
+<li><b>Restorative, guided movement.</b> Seated stretches paced for your body. Nothing to keep up with, nothing is a test.</li>
 <li><b>Rest.</b> We close with a quiet, dreamlike Yoga Nidra meditation.</li></ol>'''
-WHO='''<ul class="who"><li>People recovering from surgery, illness or injury, with their care team's OK</li><li>Anyone with limited mobility, including wheelchair users</li><li>People who find sitting or reclining more comfortable</li><li>Desk workers who want a reset between meetings</li><li>Beginners with "zero flexibility" (this is built for you)</li><li>All ages and all abilities</li></ul>'''
+WHO='''<ul class="who"><li>People recovering from surgery, illness or injury, with their care team's OK</li><li>Anyone with limited mobility, including wheelchair users</li><li>People who find sitting or reclining more comfortable</li><li>Desk workers who want a reset between meetings</li><li>Complete beginners</li><li>All ages and all abilities</li></ul>'''
 
 # HOME
-page('/','Choga · Chair yoga with VictoriAnn','Choga is chair yoga for real bodies on real chairs, taught by VictoriAnn Mellah from Envigado, Colombia. Live and free classes, the book, and Choga at Work.',f'''
+page('/','Choga · Chair yoga with VictoriAnn','Choga is chair yoga for real bodies on real chairs, taught by VictoriAnn Mellah from Antioquia, Colombia. Live and free classes, the book, and Choga at Work.',f'''
 <div class="hero"><div class="wrap">
-<div><p class="eyebrow">Chair yoga from Envigado, Colombia</p>
+<div><p class="eyebrow">Chair yoga, made in Colombia with love</p>
 <h1>Come as you are. Bring a chair.</h1>
-<p class="lead">Choga is chair yoga for real bodies on real chairs: seated movement, mindful breathing and a restful meditation, taught by VictoriAnn Mellah. No mat. No flexibility required.</p>
+<p class="lead">Choga is chair yoga for real bodies on real chairs: seated movement, mindful breathing and a restful meditation, taught by VictoriAnn Mellah. No mat required.</p>
 {CTA_FREE}</div>
 <div class="photo">{img('victoriann-guiding.jpg','VictoriAnn Mellah guiding a seated class with both arms stretched overhead',eager=True)}</div>
 </div></div>
-<div class="strip"><div class="wrap"><span>Teaching since 2010</span><span>Author of <i>Choga: Rehabilitation Chair Yoga</i></span><span>Voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> (2019)</span><span>Teaching from Envigado, Colombia</span></div></div>
+<div class="strip"><div class="wrap"><span>Creator of Choga (2011)</span><span>Author of <i>Choga: Rehabilitation Chair Yoga</i></span><span>Voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> (2019)</span><span>Made in Colombia with love</span></div></div>
 <section class="band"><div class="wrap">
 <h2>Three ways to practice</h2>
 <div class="cards">
@@ -122,7 +122,7 @@ page('/classes/','Online chair yoga classes · Choga','Live online Choga chair y
 <figure>{img('bancolombia-qr-80000.png','Bancolombia QR code for a COP 80,000 payment','qr')}<figcaption>Bancolombia · COP 80,000<br>Scan with your Bancolombia app.</figcaption></figure></div>
 </div></section>
 <section class="band"><div class="wrap cards two">
-<div class="card"><h3>Private and group classes</h3><p>One-to-one, family, care-community and company classes, online or in Envigado and the Medellín area. Book a free 15-minute chat and VictoriAnn will send you a quote.</p><a class="btn primary" href="{CAL}">Book a free 15-minute chat</a></div>
+<div class="card"><h3>Private and group classes</h3><p>One-to-one, family, care-community and company classes, online or in person in Antioquia, Colombia. Book a free 15-minute chat and VictoriAnn will send you a quote.</p><a class="btn primary" href="{CAL}">Book a free 15-minute chat</a></div>
 <div class="card clay"><h3>Free on YouTube</h3><p>Prefer to practice in your own time? NamaStay Seated classes are free on The Choga Channel.</p><a class="btn ghost" href="{YT}">Visit The Choga Channel</a></div>
 </div></section>''')
 
@@ -137,21 +137,21 @@ page('/book/','Choga: the book · Rehabilitation Chair Yoga','Choga: Rehabilitat
 <section class="band"><div class="wrap">
 <h2>Why VictoriAnn wrote it</h2>
 <p class="lead">Some days, just sitting up straight feels like an accomplishment. This book was written for that day, the one that keeps coming back.</p>
-<p>Any chair works: a kitchen chair, a wheelchair, or the recliner you're resting in. No mat, no equipment, no wondering if you're doing it "right". It's written for anyone going through recovery or a hard season who finds more comfort sitting or reclining, as a gentle practice alongside the care they already have.</p>
+<p>Any chair works: a kitchen chair, a wheelchair, or the recliner you're resting in. No mat, no equipment, no wondering if you're doing it "right". It's written for anyone going through recovery or a hard season who finds more comfort sitting or reclining, as a restorative practice alongside the care they already have.</p>
 <p class="facts"><span>12 seated poses</span><span>10 chapters</span><span>Pick One five-minute guide</span><span>No equipment</span></p>
 </div></section>
 <section><div class="wrap"><h2>The Choga difference</h2>
 <p>Most chair yoga uses the chair as a prop on the way to a pose. In Choga the chair is your foundation and you never leave it. The practice rests on three principles from the book:</p>
 <div class="cards"><div class="card"><h3>Non-strain</h3><p>Each posture is taken to the best of your ability today and held without force, guided by breath rather than pushed by muscle.</p></div>
-<div class="card clay"><h3>Visualisation</h3><p>Directing attention with the mind leads the movement, rather than effort alone.</p></div>
-<div class="card orchid"><h3>Compassion</h3><p>The practice fits how you are today, physically and emotionally, not a fixed standard of poses.</p></div></div>
+<div class="card clay"><h3>Visualization</h3><p>Directing energy with the mind is the heart of the practice. Energy flows where the mind goes.</p></div>
+<div class="card orchid"><h3>Compassion</h3><p>The practice meets you exactly where you are today. The chair is not a prop; it's where we remain grounded for the entire class.</p></div></div>
 </div></section>
 <section class="band"><div class="wrap"><h2>What's inside</h2>
 <ol class="steps"><li><b>A complete guided practice, all seated.</b> Twelve poses from opening breath to closing rest, and you never have to stand.</li>
 <li><b>Five minutes is a full practice.</b> A "Pick One" guide lets you choose by what you want today: a tight neck and shoulders, stiff hands, tired eyes, legs that need to move, a restless mind, or just one breath.</li>
 <li><b>Breathwork, explained simply.</b> Belly breathing, box breathing and alternate nostril breathing.</li>
-<li><b>Non-strain, not pose perfection.</b> Guided by breath and visualisation, so your version of a pose is the right version.</li>
-<li><b>Company on the hard days.</b> A gentle chapter for when recovery feels heavy, with places to reach out.</li></ol>
+<li><b>Non-strain, not pose perfection.</b> Guided by breath and visualization, so your version of a pose is the right version.</li>
+<li><b>Company on the hard days.</b> A kind chapter for when recovery feels heavy, with places to reach out.</li></ol>
 <blockquote class="pull">"Healing isn't a straight line, and showing up 'imperfectly' still counts as showing up."<br><span>VictoriAnn Mellah, <i>Choga</i></span></blockquote>
 <div class="btns"><a class="btn primary" href="/book-amazon">Buy on Amazon</a><a class="btn ghost" href="/classes/">Practice live with VictoriAnn</a></div>
 <div class="care"><b>A note on your care</b> (from the book): This book offers gentle movement and general information. It is not medical advice and does not replace your doctor, surgeon, or physical therapist. Check with your healthcare provider before you begin, go at your own pace, and stop and get medical help if you have pain, dizziness, or trouble breathing.</div>
@@ -164,26 +164,26 @@ page('/work/','Choga at Work · Desk yoga and breath breaks','Choga at Work: des
 <p class="lead">Desk yoga and breath breaks that fit between meetings, with no mat and no changing clothes.</p>
 <div class="btns"><a class="btn primary" href="{CAL}">Book a free 15-minute chat</a><a class="btn ghost" href="mailto:{MAIL}?subject=Choga%20at%20Work">Email us</a></div></div></div>
 <section class="band"><div class="wrap"><h2>Three ways to bring Choga to work</h2><div class="cards">
-<div class="card"><h3>Desk breaks</h3><p>Short live or recorded seated sessions for your team, online across time zones or on site in Envigado and Medellín.</p></div>
+<div class="card"><h3>Desk breaks</h3><p>Short live or recorded seated sessions for your team, online across time zones or on site in Antioquia, Colombia.</p></div>
 <div class="card clay"><h3>Workshops</h3><p>Breath and seated-movement workshops for teams large and small, built on VictoriAnn's workplace breathing program.</p></div>
 <div class="card orchid"><h3>Live keynote</h3><p>VictoriAnn on stage, leading a whole room through desk yoga from their seats at your conference, offsite or retreat.</p></div>
 </div></div></section>
 <section><div class="wrap split"><div><h2>Why VictoriAnn</h2>
-<p>Teaching yoga since 2010, two to three classes a day, in community rooms, care communities, companies, parks and beaches, and working with corporate and private clients on their wellness goals.</p>
+<p>Teaching yoga two to three classes a day, in community rooms, care communities, companies, parks and beaches, and working with corporate and private clients on their wellness goals.</p>
 {quotes(4)[:0]}<figure class="single"><blockquote>“VictoriAnn comes to our Community twice a month and our residents thoroughly enjoy their Yoga class. The room is always jammed pack and they are eager to get started.”</blockquote><figcaption>Lisa, Community Program Director</figcaption></figure></div>
 <div class="photo tall">{img('outdoor-class.jpg','VictoriAnn smiling on a low outdoor stage while a large class practices on the lawn behind her')}</div></div></section>''')
 
 # ABOUT
-page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practised yoga since 1998 and has taught since 2010. She created Choga and teaches from Envigado, Colombia.',f'''
+page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practised yoga since 1998. She created Choga in 2011 and teaches from Antioquia, Colombia.',f'''
 <div class="hero"><div class="wrap">
 <div><p class="eyebrow">Founder and teacher</p><h1>Hi, I'm VictoriAnn.</h1>
-<p class="lead">I've practised yoga since 1998 and have taught it since 2010. These days I teach a gentle, seated practice I created, because I believe every body deserves a way in.</p>{CTA_LIVE}</div>
+<p class="lead">I've practised yoga since 1998. These days I teach a restorative, seated practice I created, because I believe every body deserves a way in.</p>{CTA_LIVE}</div>
 <div class="photo">{img('victoriann-guiding.jpg','VictoriAnn guiding a seated class, arms stretched overhead with her students')}</div></div></div>
 <section class="band"><div class="wrap split"><div>
 <h2>How it began</h2>
 <p>I came to teaching from a career in law, where I kept noticing how much easier life gets when people can breathe deeply and handle stress. I trained as a yoga teacher in 2010, and in 2011 I started Yoga Mobile Studio to bring yoga to people who couldn't get to traditional studios: community rooms, care communities, companies, parks and beaches.</p>
-<p>Chair yoga captured my heart because anyone can do it. That same year, 2011, I created Choga, a practice done entirely seated, with mindful breathing and a restful meditation. It's for people with limited mobility, people in recovery, and anyone who simply prefers to practise sitting down. My studio was voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> in 2019, a distinction based entirely on client voting.</p>
-<p>Today I live in Envigado, Colombia, and its mountains and gardens inspire the work. When I'm not teaching, you'll find me on a motorcycle, on a hiking trail, in the pool or in my garden. I love to cook, I write, and yes, I'm a bookworm.</p></div>
+<p>Chair yoga captured my heart because anyone can do it. That same year, 2011, I created Choga, a practice done entirely seated, with mindful breathing and a restful meditation. It's for people with limited mobility, people in recovery, and anyone who simply prefers to practise sitting down. My mobile studio, meeting people exactly where they are, was voted #1 Yoga Studio in Fairfield, CT, by <i>Fairfield Living Magazine</i> in 2019, a distinction based entirely on client voting.</p>
+<p>Today I live in Antioquia, Colombia, and its mountains and gardens inspire the work. When I'm not teaching, you'll find me on a motorcycle, on a hiking trail, in the pool or in my garden. I love to cook, I write, and yes, I'm a bookworm.</p></div>
 <div><h2>Training</h2><ul>
 <li>200-hour yoga teacher training, Kaia Yoga, Greenwich CT (2010)</li>
 <li>Kids yoga teacher training (2010) and kids breathwork teacher training (2023)</li>
@@ -196,16 +196,15 @@ page('/about/','About VictoriAnn Mellah · Choga','VictoriAnn Mellah has practis
 <section><div class="wrap"><h2>The journey so far</h2>
 <div class="gallery">{img('beach-class.jpg','A morning class on the beach, everyone reaching one arm overhead beside the water')}{img('class-arms-raised.jpg','A seated group class in a community room, all with arms raised')}{img('outdoor-class.jpg','Teaching on a park lawn with the class behind')}{img('victoriann-lunge.jpg','VictoriAnn in a low lunge, one arm reaching to the sky, a lake and hills behind')}</div>
 <h2>What students say</h2>{quotes(5)}</div></section>
-<section class="green"><div class="wrap"><h2>Retreats in Colombia</h2><p>Retreats and excursions in the mountains and cloud forest around Envigado and Medellín are being planned. Nothing to book yet; <a href="/contact/">tell VictoriAnn you're interested</a> and where you'd travel from.</p></div></section>''')
+<section class="green"><div class="wrap"><h2>Retreats in Colombia</h2><p>Retreats and excursions in the mountains and cloud forest of Antioquia are being planned. Nothing to book yet; <a href="/contact/">tell VictoriAnn you're interested</a> and where you'd travel from.</p></div></section>''')
 
 # FAQ
 faqs=[("Do I need special equipment?","Just a regular chair, the kind already in your kitchen or living room. No mat, no props, nothing to buy."),
-("What if I have zero flexibility?","Perfect, that's exactly who Choga is built for. We breathe and stretch within whatever range your body has today. No judgement, no pretzel poses."),
-("Is this only for older or disabled people?","No. It's for all ages and abilities: anyone who wants gentle, seated movement, including people with limited mobility and people who simply don't want a \"yoga body\" workout."),
-("I'm recovering from surgery or living with a health condition. Can I join?","Choga is a gentle wellness practice that complements medical care; it isn't medical treatment. Please check with your doctor or physical therapist first, move within your own range, and stop if anything hurts. VictoriAnn will gladly offer alternatives in class."),
-("Who's teaching?",f"VictoriAnn Mellah has practised yoga since 1998 and has taught since 2010. She trained at 200 hours in 2010 and has since trained in chair yoga, pranayama, breathwork and Yoga Nidra, and as a holistic health and wellness coach. She is the author of <i>Choga: Rehabilitation Chair Yoga</i>. <a href=\"/about/\">More about VictoriAnn</a>."),
-("What happens in a class?","You take a seat with your feet grounded. We open with mindful breathing, move through gentle, guided stretches paced for your body, and close with a restful Yoga Nidra meditation."),
-("Where are the classes?",f"Live classes are online through <a href=\"{IT}\">Insight Timer</a>. Free classes are on <a href=\"{YT}\">The Choga Channel</a> on YouTube. Private, group and company classes can be online or in Envigado and the Medellín area. <a href=\"/classes/\">See classes</a>."),
+("Is this only for older or disabled people?","No. It's for all ages and abilities: anyone who wants restorative, seated movement, including people with limited mobility and people who simply don't want a \"yoga body\" workout."),
+("I'm recovering from surgery or living with a health condition. Can I join?","Choga is a restorative wellness practice that complements medical care; it isn't medical treatment. Please check with your doctor or physical therapist first, move within your own range, and stop if anything hurts. VictoriAnn will gladly offer alternatives in class."),
+("Who's teaching?",f"VictoriAnn Mellah has practised yoga since 1998. She trained at 200 hours in 2010 and has since trained in chair yoga, pranayama, breathwork and Yoga Nidra, and as a holistic health and wellness coach. She is the author of <i>Choga: Rehabilitation Chair Yoga</i>. <a href=\"/about/\">More about VictoriAnn</a>."),
+("What happens in a class?","You take a seat with your feet grounded. We open with mindful breathing, move through restorative, guided stretches paced for your body, and close with a restful Yoga Nidra meditation."),
+("Where are the classes?",f"Live classes are online through <a href=\"{IT}\">Insight Timer</a>. Free classes are on <a href=\"{YT}\">The Choga Channel</a> on YouTube. Private, group and company classes can be online or in person in Antioquia, Colombia. <a href=\"/classes/\">See classes</a>."),
 ("How much is a class and how do I pay?","Live classes are USD 25 (PayPal) or COP 80,000 (Bancolombia QR). The QR codes are on the <a href=\"/classes/\">Classes page</a>. Write to VictoriAnn if you'd like to reserve a spot."),
 ("What language are classes in?","Classes are taught in English. Spanish classes are coming."),
 ("Is the book only sold on Amazon?","Yes. <i>Choga: Rehabilitation Chair Yoga</i> is available on Kindle and in paperback, exclusively on Amazon. <a href=\"/book/\">About the book</a>.")]
@@ -245,7 +244,7 @@ page('/contact/thanks/','Message sent · Choga','Thank you for writing to Victor
 
 # LETTER
 page('/notes/',f'{LETTER} · Choga',f'Sign up for {LETTER}: one short email a week from VictoriAnn Mellah with a free chair yoga class and news about live classes.',f'''
-<div class="pagehead"><div class="wrap"><p class="eyebrow">Free weekly email</p><h1>{LETTER}</h1><p class="lead">A little Choga in your inbox: a new free class, a breathing break, and what's coming up. Written by VictoriAnn, from Envigado.</p></div></div>
+<div class="pagehead"><div class="wrap"><p class="eyebrow">Free weekly email</p><h1>{LETTER}</h1><p class="lead">A little Choga in your inbox: a new free class, a breathing break, and what's coming up. Written by VictoriAnn, from Antioquia, Colombia.</p></div></div>
 {signup('letter')}
 <section class="band"><div class="wrap narrow"><h2>What you can expect</h2><ul>
 <li>About one email a week. Never more than two.</li>
